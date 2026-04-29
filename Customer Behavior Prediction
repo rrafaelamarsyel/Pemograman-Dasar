@@ -1,0 +1,90 @@
+Customer = [
+    {'Nama': 'Annabel', 'Transaksi': 10, 'Total Belanja': 80000},
+    {'Nama': 'Melcelyn', 'Transaksi': 5, 'Total Belanja': 20000},
+    {'Nama': 'Rafaela', 'Transaksi': 23, 'Total Belanja': 200000},
+    {'Nama': 'Ken', 'Transaksi': 77, 'Total Belanja': 550000},
+    {'Nama': 'Jane', 'Transaksi': 123, 'Total Belanja': 700000}
+]
+
+jumlah_input = int(input("Masukkan jumlah customer tambahan: "))
+
+for i in range(jumlah_input):
+    print(f"\nCustomer ke-{i+1}")
+
+    nama = input("Nama: ")
+    transaksi = int(input("Jumlah transaksi: "))
+    belanja = int(input("Total belanja: "))
+    Customer.append({'Nama': nama, 'Transaksi': transaksi, 'Total Belanja': belanja})
+
+loyal = 0
+churn = 0
+common = 0
+newbie = 0
+
+total_customer = len(Customer)
+print("Total customer:", total_customer)
+
+
+print("\n=== ANALISIS ===")
+
+for cust in Customer:
+    nama = cust['Nama']
+    transaksi = cust['Transaksi']
+    belanja = cust['Total Belanja']
+
+    print(f"\nNama: {nama}")
+    print(f"Jumlah transaksi: {transaksi}")
+    print(f"Total belanja: {belanja}")
+
+    # LOGIKA STATUS
+    if  belanja <= 50000 :
+        status = "Churn Risk"
+        churn += 1
+        aksi = "Kasih Promo"
+
+    elif belanja <= 100000:
+        status = "Newbie"
+        newbie += 1
+        aksi = "Tingkatkan Awareness"
+
+    elif belanja <= 300000:
+        status = "Common"
+        common += 1
+        aksi = "Tingkatkan Engagement"
+
+    else:
+        status = "Loyal"
+        loyal += 1
+        aksi = "Kasih Reward / Vip"
+
+    print(f"{nama}  = {status} -> {aksi}")
+
+# SUMMARY
+print("\n=== SUMMARY ===")
+print("Total Customer:", total_customer)
+print("Loyal:", loyal)
+print("Churn:", churn)
+print("Common:", common)
+print("Newbie:", newbie)
+
+# PERSENTASE
+print("\n=== PERSENTASE ===")
+print(f"Loyal: {loyal/total_customer*100}%")
+print(f"Churn: {churn/total_customer*100}%")
+print(f"Common: {common/total_customer*100}%")
+print(f"Newbie: {newbie/total_customer*100}%")
+
+# INSIGHT
+print("\n=== INSIGHT BISNIS ===")
+
+if churn >= newbie and churn >= common and churn >= loyal:
+    print("Fokus retensi: kurangi churn dengan promo & re-engagement")
+
+elif newbie >= churn and newbie >= common and newbie >= loyal:
+    print("Tingkatkan awareness: edukasi & onboarding customer baru")
+
+elif common >= churn and common >= newbie and common >= loyal:
+    print("Tingkatkan engagement: dorong repeat order & loyalty program")
+
+else:
+    print("Pertahankan loyal: beri reward & VIP treatment")
